@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Meu Prédio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-[#f9f6f3] flex">
+
+  <!-- MENU LATERAL -->
+  <aside class="w-64 bg-[#6b4a3d] text-white h-screen flex flex-col">
+    <div class="p-6 flex items-center gap-3 border-b border-[#5b3d32]">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 21V3a1 1 0 011-1h14a1 1 0 011 1v18M4 21h16M9 21v-5h6v5" />
+      </svg>
+      <div>
+        <p class="font-semibold text-lg">Mybuilding</p>
+        <p class="text-sm opacity-80">Administrador</p>
+      </div>
+    </div>
+
+    <nav class="flex-1 px-3 py-5 space-y-2">
+      <a href="#" class="block p-2 rounded-lg bg-[#8c5f4a]">🏠 Dashboard</a>
+      <a href="#" class="block p-2 rounded-lg hover:bg-[#8c5f4a]">🏢 Imóveis</a>
+      <a href="#" class="block p-2 rounded-lg hover:bg-[#8c5f4a]">📄 Contratos</a>
+      <a href="#" class="block p-2 rounded-lg hover:bg-[#8c5f4a]">💰 Financeiro</a>
+      <a href="#" class="block p-2 rounded-lg hover:bg-[#8c5f4a]">🧰 Manutenção</a>
+      <a href="#" class="block p-2 rounded-lg hover:bg-[#8c5f4a]">💬 Comunicação</a>
+      <a href="#" class="block p-2 rounded-lg hover:bg-[#8c5f4a]">📊 Relatórios</a>
+      <a href="#" class="block p-2 rounded-lg hover:bg-[#8c5f4a]">⚙️ Configurações</a>
+    </nav>
+
+    <div class="p-4 border-t border-[#5b3d32]">
+      <a href="index.html" class="text-sm text-red-300 hover:text-white">⇦ Sair</a>
+    </div>
+  </aside>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="flex-1 p-6">
+    <h1 class="text-2xl font-semibold text-[#4b362a] mb-1">Dashboard</h1>
+    <p class="text-[#6b4a3d]/70 mb-6">Visão geral do seu condomínio</p>
+
+    <!-- CARDS -->
+    <div class="grid grid-cols-4 gap-4 mb-6">
+      <div class="bg-white p-4 rounded-xl shadow">
+        <p class="text-sm text-[#6b4a3d]/70">Aluguéis Recebidos</p>
+        <h2 class="text-xl font-bold text-[#4b362a]">R$ 145.280</h2>
+        <p class="text-xs text-green-600">+12.5% vs mês anterior</p>
+      </div>
+
+      <div class="bg-white p-4 rounded-xl shadow">
+        <p class="text-sm text-[#6b4a3d]/70">Contratos Ativos</p>
+        <h2 class="text-xl font-bold text-[#4b362a]">89</h2>
+        <p class="text-xs text-green-600">+3 vs mês anterior</p>
+      </div>
+
+      <div class="bg-white p-4 rounded-xl shadow">
+        <p class="text-sm text-[#6b4a3d]/70">Taxa de Ocupação</p>
+        <h2 class="text-xl font-bold text-[#4b362a]">94.2%</h2>
+        <p class="text-xs text-green-600">+2.1% vs mês anterior</p>
+      </div>
+
+      <div class="bg-white p-4 rounded-xl shadow">
+        <p class="text-sm text-[#6b4a3d]/70">Inadimplência</p>
+        <h2 class="text-xl font-bold text-[#4b362a]">5.8%</h2>
+        <p class="text-xs text-red-600">−1.2% vs mês anterior</p>
+      </div>
+    </div>
+
+    <!-- GRÁFICOS -->
+    <div class="grid grid-cols-2 gap-4">
+      <div class="bg-white rounded-xl shadow p-4">
+        <p class="font-semibold text-[#4b362a] mb-2">Receitas vs Despesas</p>
+        <canvas id="barChart" height="150"></canvas>
+      </div>
+
+      <div class="bg-white rounded-xl shadow p-4">
+        <p class="font-semibold text-[#4b362a] mb-2">Status dos Imóveis</p>
+        <canvas id="pieChart" height="150"></canvas>
+      </div>
+    </div>
+
+    <!-- ATIVIDADES RECENTES -->
+    <div class="bg-white rounded-xl shadow p-4 mt-6">
+      <p class="font-semibold text-[#4b362a] mb-3">Atividades Recentes</p>
+      <ul class="space-y-2 text-sm text-[#6b4a3d]">
+        <li>✅ Pagamento recebido - Apto 501 <span class="text-xs text-gray-500">há 2 horas</span></li>
+        <li>📄 Novo contrato assinado - Apto 302 <span class="text-xs text-gray-500">há 4 horas</span></li>
+        <li>🧰 Manutenção agendada - Torre B <span class="text-xs text-gray-500">há 1 dia</span></li>
+        <li>👤 Novo inquilino cadastrado <span class="text-xs text-gray-500">há 2 dias</span></li>
+      </ul>
+    </div>
+  </main>
+
+  <script>
+    // GRÁFICO DE BARRAS
+    const barCtx = document.getElementById('barChart');
+    new Chart(barCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'],
+        datasets: [
+          {
+            label: 'Despesas',
+            data: [45000, 40000, 38000, 50000, 42000, 47000],
+            backgroundColor: 'rgb(220, 38, 38)'
+          },
+          {
+            label: 'Receita',
+            data: [125000, 130000, 128000, 140000, 132000, 145000],
+            backgroundColor: 'rgb(22, 163, 74)'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { position: 'bottom' } }
+      }
+    });
+
+    // GRÁFICO DE PIZZA
+    const pieCtx = document.getElementById('pieChart');
+    new Chart(pieCtx, {
+      type: 'pie',
+      data: {
+        labels: ['Ocupados', 'Manutenção', 'Disponíveis'],
+        datasets: [{
+          data: [84, 6, 5],
+          backgroundColor: ['#16a34a', '#ea580c', '#78350f']
+        }]
+      }
+    });
+  </script>
+</body>
+</html>

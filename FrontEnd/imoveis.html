@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestão de Imóveis - Meu Prédio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#f9f6f3] flex">
+
+  <!-- MENU LATERAL -->
+  <aside class="w-64 bg-[#6b4a3d] text-white h-screen flex flex-col">
+    <div class="p-6 flex items-center gap-3 border-b border-[#5b3d32]">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 21V3a1 1 0 011-1h14a1 1 0 011 1v18M4 21h16M9 21v-5h6v5" />
+      </svg>
+      <div>
+        <p class="font-semibold text-lg">Mybuilding</p>
+        <p class="text-sm opacity-80">Administrador</p>
+      </div>
+    </div>
+
+    <nav class="flex-1 px-3 py-5 space-y-2">
+      <a href="dashboard.html" class="block p-2 rounded-lg hover:bg-[#8c5f4a]">🏠 Dashboard</a>
+      <a href="imoveis.html" class="block p-2 rounded-lg bg-[#8c5f4a]">🏢 Imóveis</a>
+      <a href="#" class="block p-2 rounded-lg hover:bg-[#8c5f4a]">📄 Contratos</a>
+      <a href="#" class="block p-2 rounded-lg hover:bg-[#8c5f4a]">💰 Financeiro</a>
+      <a href="#" class="block p-2 rounded-lg hover:bg-[#8c5f4a]">🧰 Manutenção</a>
+      <a href="#" class="block p-2 rounded-lg hover:bg-[#8c5f4a]">💬 Comunicação</a>
+      <a href="#" class="block p-2 rounded-lg hover:bg-[#8c5f4a]">📊 Relatórios</a>
+      <a href="#" class="block p-2 rounded-lg hover:bg-[#8c5f4a]">⚙️ Configurações</a>
+    </nav>
+
+    <div class="p-4 border-t border-[#5b3d32]">
+      <a href="index.html" class="text-sm text-red-300 hover:text-white">⇦ Sair</a>
+    </div>
+  </aside>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="flex-1 p-6">
+    <div class="flex justify-between items-center mb-4">
+      <div>
+        <h1 class="text-2xl font-semibold text-[#4b362a]">Gestão de Imóveis</h1>
+        <p class="text-[#6b4a3d]/70">Gerencie todos os imóveis do condomínio</p>
+      </div>
+      <button class="bg-[#6b4a3d] text-white px-4 py-2 rounded-lg hover:bg-[#5b3d32]">+ Novo Imóvel</button>
+    </div>
+
+    <!-- FILTRO E BUSCA -->
+    <div class="bg-white p-4 rounded-xl shadow mb-4">
+      <div class="flex justify-between items-center">
+        <input type="text" placeholder="Buscar por unidade, endereço ou proprietário..." class="w-2/3 border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[#6b4a3d] text-[#4b362a]">
+        <div class="flex items-center gap-2">
+          <button class="border rounded-lg px-3 py-2 text-sm text-[#4b362a] flex items-center gap-1 hover:bg-[#f4ece7]">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2H3V4zm0 4h18v12a1 1 0 01-1 1H4a1 1 0 01-1-1V8zm8 3v6m4-6v6" />
+            </svg>
+            Todos os status
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABELA DE IMÓVEIS -->
+    <div class="bg-white p-4 rounded-xl shadow mb-6 overflow-x-auto">
+      <table class="w-full text-sm text-[#4b362a]">
+        <thead>
+          <tr class="text-left border-b">
+            <th class="py-2">Unidade</th>
+            <th class="py-2">Tipo</th>
+            <th class="py-2">Endereço</th>
+            <th class="py-2">Proprietário</th>
+            <th class="py-2">Área</th>
+            <th class="py-2">Aluguel</th>
+            <th class="py-2">Status</th>
+            <th class="py-2 text-center">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b">
+            <td>Apto 101</td>
+            <td>Apartamento</td>
+            <td>Torre A - 1º Andar</td>
+            <td>João Silva</td>
+            <td>65m²</td>
+            <td>R$ 2.500</td>
+            <td><span class="bg-[#6b4a3d] text-white text-xs px-2 py-1 rounded-lg">Alugado</span></td>
+            <td class="text-center space-x-2">
+              <button>👁️</button>
+              <button>✏️</button>
+              <button>🗑️</button>
+            </td>
+          </tr>
+
+          <tr class="border-b">
+            <td>Apto 201</td>
+            <td>Apartamento</td>
+            <td>Torre A - 2º Andar</td>
+            <td>Maria Santos</td>
+            <td>65m²</td>
+            <td>R$ 2.500</td>
+            <td><span class="bg-[#6b4a3d] text-white text-xs px-2 py-1 rounded-lg">Alugado</span></td>
+            <td class="text-center space-x-2">
+              <button>👁️</button>
+              <button>✏️</button>
+              <button>🗑️</button>
+            </td>
+          </tr>
+
+          <tr class="border-b">
+            <td>Apto 301</td>
+            <td>Apartamento</td>
+            <td>Torre A - 3º Andar</td>
+            <td>Pedro Costa</td>
+            <td>65m²</td>
+            <td>R$ 2.500</td>
+            <td><span class="bg-green-600 text-white text-xs px-2 py-1 rounded-lg">Disponível</span></td>
+            <td class="text-center space-x-2">
+              <button>👁️</button>
+              <button>✏️</button>
+              <button>🗑️</button>
+            </td>
+          </tr>
+
+          <tr class="border-b">
+            <td>Apto 102</td>
+            <td>Apartamento</td>
+            <td>Torre B - 1º Andar</td>
+            <td>Ana Paula</td>
+            <td>85m²</td>
+            <td>R$ 3.200</td>
+            <td><span class="bg-yellow-500 text-white text-xs px-2 py-1 rounded-lg">Manutenção</span></td>
+            <td class="text-center space-x-2">
+              <button>👁️</button>
+              <button>✏️</button>
+              <button>🗑️</button>
+            </td>
+          </tr>
+
+          <tr>
+            <td>Cobertura 1</td>
+            <td>Cobertura</td>
+            <td>Torre A - Cobertura</td>
+            <td>Carlos Mendes</td>
+            <td>120m²</td>
+            <td>R$ 5.500</td>
+            <td><span class="bg-[#6b4a3d] text-white text-xs px-2 py-1 rounded-lg">Alugado</span></td>
+            <td class="text-center space-x-2">
+              <button>👁️</button>
+              <button>✏️</button>
+              <button>🗑️</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- RODAPÉ COM ESTATÍSTICAS -->
+    <div class="grid grid-cols-3 gap-6">
+      <div class="bg-white p-4 rounded-xl shadow">
+        <p class="text-sm text-[#6b4a3d]/70">Total de Imóveis</p>
+        <p class="text-2xl font-semibold text-[#4b362a]">5</p>
+      </div>
+      <div class="bg-white p-4 rounded-xl shadow">
+        <p class="text-sm text-[#6b4a3d]/70">Imóveis Alugados</p>
+        <p class="text-2xl font-semibold text-[#4b362a]">3</p>
+      </div>
+      <div class="bg-white p-4 rounded-xl shadow">
+        <p class="text-sm text-[#6b4a3d]/70">Imóveis Disponíveis</p>
+        <p class="text-2xl font-semibold text-[#4b362a]">1</p>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

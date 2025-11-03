@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meu Prédio - Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #cbbab3;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center h-screen">
+  <div class="bg-[#cbbab3] w-full h-full flex flex-col items-center justify-center font-sans">
+
+    <!-- LOGO E TÍTULO -->
+    <div class="text-center mb-6">
+      <div class="flex justify-center mb-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-[#6b4a3d]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 21V3a1 1 0 011-1h14a1 1 0 011 1v18M4 21h16M9 21v-5h6v5" />
+        </svg>
+      </div>
+      <h1 class="text-[#6b4a3d] font-semibold text-lg">Meu prédio</h1>
+      <p class="text-sm text-[#6b4a3d]/70">Sistema de Gestão de Condomínios</p>
+    </div>
+
+    <!-- ABA DE ENTRAR / CADASTRO -->
+    <div class="flex bg-[#e4d8d2] rounded-full overflow-hidden w-96 mb-4">
+      <button id="btnLogin" class="flex-1 py-2 text-center bg-white text-[#6b4a3d] font-medium transition">Entrar</button>
+      <button id="btnRegister" class="flex-1 py-2 text-center text-[#6b4a3d] font-medium hover:bg-white transition">Cadastro</button>
+    </div>
+
+    <!-- FORMULÁRIO DE LOGIN -->
+    <div id="formLogin" class="bg-white rounded-2xl shadow p-6 w-96">
+      <h2 class="text-[#6b4a3d] font-semibold mb-1">Bem-vindo de volta</h2>
+      <p class="text-[#6b4a3d]/70 text-sm mb-4">Entre com suas credenciais</p>
+
+      <label class="text-[#6b4a3d] text-sm font-medium">Tipo de Usuário</label>
+      <select id="tipoUsuario" class="w-full p-2 border rounded-xl text-sm mb-3 text-[#6b4a3d] focus:outline-none">
+        <option>Administrador</option>
+        <option>Condomino</option>
+        <option>Locatário</option>
+        <option>Proprietário</option>
+        <option>Inquilino</option>
+      </select>
+
+      <label class="text-[#6b4a3d] text-sm font-medium">E-mail</label>
+      <input type="email" placeholder="seu@email.com" class="w-full p-2 border rounded-xl text-sm mb-3 text-[#6b4a3d] focus:outline-none">
+
+      <label class="text-[#6b4a3d] text-sm font-medium">Senha</label>
+      <input type="password" placeholder="••••••••" class="w-full p-2 border rounded-xl text-sm mb-2 text-[#6b4a3d] focus:outline-none">
+
+      <a href="#" class="text-xs text-[#6b4a3d]/70 hover:text-[#6b4a3d]">Esqueceu a senha?</a>
+
+      <button id="btnEntrar" class="w-full mt-4 bg-[#6b4a3d] text-white py-2 rounded-xl hover:bg-[#5b3d32] transition">Entrar</button>
+    </div>
+
+    <!-- FORMULÁRIO DE CADASTRO -->
+    <div id="formRegister" class="hidden bg-white rounded-2xl shadow p-6 w-96">
+      <h2 class="text-[#6b4a3d] font-semibold mb-1">Crie sua conta</h2>
+      <p class="text-[#6b4a3d]/70 text-sm mb-4">Preencha as informações abaixo</p>
+
+      <label class="text-[#6b4a3d] text-sm font-medium">Nome completo</label>
+      <input type="text" placeholder="Seu nome" class="w-full p-2 border rounded-xl text-sm mb-3 text-[#6b4a3d] focus:outline-none">
+
+      <label class="text-[#6b4a3d] text-sm font-medium">E-mail</label>
+      <input type="email" placeholder="seu@email.com" class="w-full p-2 border rounded-xl text-sm mb-3 text-[#6b4a3d] focus:outline-none">
+
+      <label class="text-[#6b4a3d] text-sm font-medium">Senha</label>
+      <input type="password" placeholder="••••••••" class="w-full p-2 border rounded-xl text-sm mb-3 text-[#6b4a3d] focus:outline-none">
+
+      <button class="w-full mt-2 bg-[#6b4a3d] text-white py-2 rounded-xl hover:bg-[#5b3d32] transition">Cadastrar</button>
+    </div>
+  </div>
+
+  <script>
+    const btnLogin = document.getElementById('btnLogin');
+    const btnRegister = document.getElementById('btnRegister');
+    const formLogin = document.getElementById('formLogin');
+    const formRegister = document.getElementById('formRegister');
+    const btnEntrar = document.getElementById('btnEntrar');
+
+    btnLogin.addEventListener('click', () => {
+      btnLogin.classList.add('bg-white');
+      btnRegister.classList.remove('bg-white');
+      formLogin.classList.remove('hidden');
+      formRegister.classList.add('hidden');
+    });
+
+    btnRegister.addEventListener('click', () => {
+      btnRegister.classList.add('bg-white');
+      btnLogin.classList.remove('bg-white');
+      formRegister.classList.remove('hidden');
+      formLogin.classList.add('hidden');
+    });
+
+    // Redirecionamento baseado no tipo de usuário
+    btnEntrar.addEventListener('click', () => {
+      const tipoUsuario = document.getElementById('tipoUsuario').value;
+
+      if (tipoUsuario === "Administrador") {
+        window.location.href = "dashboard.html";
+      } else {
+        alert("Acesso restrito! Apenas Administradores podem acessar o Dashboard.");
+      }
+    });
+  </script>
+</body>
+</html>
